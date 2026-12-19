@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>გამოიცანი მეცნიერი ბავშვობაში</title>
+  <style>
+    /* ===== დიზაინის ცვლადები და თემა ===== */
+    :root {
+      --bg-parchment: #f8f4ec;
+      --bg-card: #ffffff;
+      --bg-cream: #f1eadc;
+      --navy: #1b2a4a;
+      --navy-light: #2a406c;
+      --gold: #c9922b;
+      --gold-light: #f3e4c3;
+      --teal: #1e7a7a;
+      --teal-light: #e0f2f1;
+      --danger: #b83b3b;
+      --danger-light: #fbeaea;
+      --success: #247a4d;
+      --success-light: #e6f5ed;
+      --text-main: #1f2430;
+      --text-muted: #5b6270;
+      --border: #dfd6c5;
+      --shadow-sm: 0 2px 8px rgba(27, 42, 74, 0.06);
+      --shadow-md: 0 8px 24px rgba(27, 42, 74, 0.1);
+      --shadow-lg: 0 14px 36px rgba(27, 42, 74, 0.14);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font: 'Noto Sans Georgian', 'Sylfaen', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--bg-parchment);
+      background-image:
+        radial-gradient(rgba(201, 146, 43, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(27, 42, 74, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== სათაური და ნავიგაცია ===== */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 1.25rem 1.5rem 0;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold) 0%, #e0b04f 100%);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: #cfd8ea;
+    }
+
+    .offline-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: #f3e4c3;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: transparent;
+      color: #cfd8ea;
+      border: none;
+      padding: 0.75rem 1.25rem;
+      font-family: var(--font);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 12px 12px 0 0;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-parchment);
+      color: var(--navy);
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ===== მთავარი კონტეინერი ===== */
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+      flex: 1;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== ბარათები და ღილაკები ===== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 1.75rem;
+    }
+
+    .btn {
+      font-family: var(--font);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.75rem 1.35rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(27, 42, 74, 0.2);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, #dda73c 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(201, 146, 43, 0.25);
+    }
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #fff;
+    }
+    .btn-teal:hover { background: #176262; }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--navy);
+    }
+    .btn-outline:hover {
+      background: var(--bg-cream);
+      border-color: var(--navy);
+    }
+
+    .btn-danger {
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #ecc6c6;
+    }
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* ===== საწყისი ეკრანი (Quiz Intro) ===== */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .intro-title {
+      font-size: 2rem;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 0.85rem;
+    }
+
+    .intro-title span {
+      color: var(--gold);
+    }
+
+    .intro-desc {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .pill {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .form-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font);
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text-main);
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(30, 122, 122, 0.12);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.82rem;
+      margin-top: 0.3rem;
+      display: none;
+    }
+
+    /* ===== ქვიზის ინტერფეისი ===== */
+    .quiz-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-meta {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .meta-badge {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: #e3dbcc;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--gold) 100%);
+      transition: width 0.4s ease;
+    }
+
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .portrait-frame {
+      background: linear-gradient(145deg, #efe6d5, #e2d5bc);
+      border: 6px solid #fff;
+      border-radius: 18px;
+      box-shadow: var(--shadow-md), inset 0 0 0 1px #d4c4a8;
+      padding: 0.75rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .portrait-frame svg {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      background: #f4ebd8;
+    }
+
+    .clue-tag {
+      margin-top: 0.75rem;
+      background: rgba(27, 42, 74, 0.06);
+      border-radius: 8px;
+      padding: 0.45rem 0.7rem;
+      font-size: 0.82rem;
+      color: var(--navy);
+      font-style: italic;
+    }
+
+    .question-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .field-tag {
+      display: inline-block;
+      background: var(--teal-light);
+      color: var(--teal);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .question-text {
+      font-size: 1.35rem;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .option-btn {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+      font-family: var(--font);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-cream);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: #fffbf2;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .option-btn.correct {
+      background: var(--success-light);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+      opacity: 0.92;
+    }
+
+    .fact-box {
+      display: none;
+      background: var(--bg-cream);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .fact-box.correct-box { border-left-color: var(--success); background: var(--success-light); }
+    .fact-box.wrong-box { border-left-color: var(--danger); background: var(--danger-light); }
+
+    .fact-box h4 {
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
+      color: var(--navy);
+    }
+
+    .fact-box p {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .quiz-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 1.25rem;
+    }
+
+    /* ===== შედეგების ეკრანი + AI ანალიზი ===== */
+    .result-hero {
+      text-align: center;
+      padding: 1.5rem 1rem 2rem;
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 1.75rem;
+    }
+
+    .badge-medal {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, #f1cc75 100%);
+      display: grid;
+      place-items: center;
+      font-size: 2.6rem;
+      margin: 0 auto 1rem;
+      box-shadow: 0 8px 24px rgba(201, 146, 43, 0.35);
+    }
+
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .stat-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .ai-panel {
+      background: linear-gradient(135deg, #f3f9f9 0%, #f8f4ec 100%);
+      border: 1.5px solid #bfe0df;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .ai-header {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .ai-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    .ai-title-tag {
+      display: inline-block;
+      background: var(--gold-light);
+      color: #7c5610;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .ai-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .ai-subbox {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    .ai-subbox h5 {
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    /* ===== შეფასების ბანკი ===== */
+    .bank-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .search-group {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fbf8f1; }
+
+    .score-pill {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .score-high { background: var(--success-light); color: var(--success); }
+    .score-mid { background: var(--gold-light); color: #8c6010; }
+    .score-low { background: var(--danger-light); color: var(--danger); }
+
+    /* ===== გალერეა / ბიოგრაფიები ===== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .bio-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bio-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .bio-portrait {
+      background: #efe6d5;
+      padding: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bio-portrait svg {
+      width: 100%;
+      max-height: 220px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .bio-body {
+      padding: 1.15rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bio-body h3 {
+      color: var(--navy);
+      font-size: 1.08rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .bio-years {
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+    }
+
+    .bio-body p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ===== ფუთერი ===== */
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: #f2ece0;
+    }
+
+    /* ===== მოდალი (AI დეტალური ანგარიშისთვის) ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 42, 74, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 600px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    /* ===== რესპონსიულობა ===== */
+    @media (max-width: 860px) {
+      .intro-grid, .quiz-layout, .ai-grid {
+        grid-template-columns: 1fr;
+      }
+      .portrait-frame {
+        max-width: 320px;
+        margin: 0 auto;
+      }
+      .result-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .intro-title { font-size: 1.55rem; }
+      header { padding: 1rem 1rem 0; }
+      main { padding: 1.25rem 0.9rem 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- სათაური და ნავიგაცია -->
+  <header>
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-icon">🔬</div>
+          <div>
+            <h1>გამოიცანი მეცნიერი ბავშვობაში</h1>
+            <p>30 მეცნიერი • ინტერაქციული საგანმანათლებლო პლატფორმა • AI შემფასებლით</p>
+          </div>
+        </div>
+        <div class="offline-badge">⚡ მუშაობს ოფლაინ რეჟიმშიც • 30 პორტრეტი</div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="მთავარი ნავიგაცია">
+        <button class="tab-btn active" data-tab="quiz-tab">🎯 მთავარი / ტესტი</button>
+        <button class="tab-btn" data-tab="bank-tab">📊 შეფასების ბანკი & AI</button>
+        <button class="tab-btn" data-tab="gallery-tab">🖼️ გალერეა / ბიოგრაფიები (30)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== ტაბი 1: მთავარი / ტესტი ===== -->
+    <section id="quiz-tab" class="tab-panel active">
+      <!-- 1. საწყისი ეკრანი -->
+      <div id="quiz-intro" class="card">
+        <div class="intro-grid">
+          <div>
+            <h2 class="intro-title">გამოიცნობ 30 დიდ <span>მეცნიერს</span> მათი ბავშვობის პორტრეტით?</h2>
+            <p class="intro-desc">
+              დააკვირდით თითოეული მეცნიერის ბავშვობის ვინტაჟურ ილუსტრაციას და ფარულ სიმბოლოებს (ვიოლინო, კომპასი, პრიზმა, კოლბა, ტელესკოპი, ინტეგრალი და სხვა). აირჩიეთ ტესტის ხანგრძლივობა და დარგი, ხოლო <strong>ჩაშენებული AI შემფასებელი</strong> გაანალიზებს თქვენს შედეგს, სისწრაფესა და მინიშნებების გამოყენებას!
+            </p>
+            <div class="feature-pills">
+              <span class="pill">🎨 30 უნიკალური SVG პორტრეტი</span>
+              <span class="pill">🧠 AI ანალიზი და ბეიჯები</span>
+              <span class="pill">💾 ავტომატური შენახვა ბანკში</span>
+              <span class="pill">🇬🇪 4 ქართველი მეცნიერი</span>
+            </div>
+          </div>
+
+          <div class="form-box">
+            <h3 style="color: var(--navy); margin-bottom: 1rem;">🧑‍🎓 მოსწავლის მონაცემები და რეჟიმი</h3>
+            <div class="form-group">
+              <label for="student-name">სახელი და გვარი</label>
+              <input type="text" id="student-name" class="form-control" placeholder="მაგ: ნინო ბერიძე" />
+              <div id="name-error" class="error-msg">გთხოვთ შეიყვანოთ სახელი და გვარი.</div>
+            </div>
+            <div class="form-group">
+              <label for="student-class">კლასი / ჯგუფი</label>
+              <select id="student-class" class="form-control">
+                <option value="V კლასი">V კლასი</option>
+                <option value="VI კლასი">VI კლასი</option>
+                <option value="VII კლასი" selected>VII კლასი</option>
+                <option value="VIII კლასი">VIII კლასი</option>
+                <option value="IX კლასი">IX კლასი</option>
+                <option value="X კლასი">X კლასი</option>
+                <option value="XI კლასი">XI კლასი</option>
+                <option value="XII კლასი">XII კლასი</option>
+                <option value="სტუდენტი / მოყვარული">სტუდენტი / მოყვარული</option>
+              </select>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+              <div class="form-group">
+                <label for="quiz-length">ტესტის რეჟიმი</label>
+                <select id="quiz-length" class="form-control">
+                  <option value="10">სწრაფი (10 კითხვა)</option>
+                  <option value="20">საშუალო (20 კითხვა)</option>
+                  <option value="30" selected>მარათონი (30 კითხვა)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="quiz-field">დარგის ფილტრი</label>
+                <select id="quiz-field" class="form-control">
+                  <option value="ALL">ყველა დარგი (30)</option>
+                  <option value="ფიზიკა">ფიზიკა (8)</option>
+                  <option value="ქიმია">ქიმია (5)</option>
+                  <option value="მათემატიკა">მათემატიკა (7)</option>
+                  <option value="ინფორმატიკა">ინფორმატიკა (5)</option>
+                  <option value="ასტრონომია და ბიოლოგია/მედიცინა">ასტრონომია / ბიოლოგია (5)</option>
+                </select>
+              </div>
+            </div>
+            <button id="start-quiz-btn" class="btn btn-gold" style="width: 100%; margin-top: 0.5rem;">
+              🚀 ტესტის დაწყება
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. აქტიური ტესტი -->
+      <div id="quiz-active" class="card" style="display: none;">
+        <div class="quiz-topbar">
+          <div class="quiz-meta">
+            <span class="meta-badge" id="active-student-badge">👤 მოსწავლე</span>
+            <span class="meta-badge" id="question-counter">კითხვა 1 / 30</span>
+            <span class="meta-badge" id="score-badge">⭐ ქულა: 0</span>
+            <span class="meta-badge" id="hint-count-badge">💡 მინიშნება: 0</span>
+          </div>
+          <span class="meta-badge" id="timer-badge">⏱️ 00:00</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="quiz-layout">
+          <div class="portrait-frame">
+            <div id="portrait-container"></div>
+            <button id="show-clue-btn" class="btn btn-outline" style="width: 100%; margin-top: 0.75rem; font-size: 0.84rem; padding: 0.55rem 0.75rem;">
+              💡 მინიშნების გახსნა (-0.25 ქულა)
+            </button>
+            <div class="clue-tag" id="portrait-clue" style="display: none;"></div>
+          </div>
+
+          <div>
+            <div class="question-header">
+              <span class="field-tag" id="question-field">დარგი</span>
+              <h3 class="question-text" id="question-text">ვინ არის გამოსახული ბავშვობის ამ პორტრეტზე?</h3>
+            </div>
+
+            <div class="options-grid" id="options-container"></div>
+
+            <div class="fact-box" id="fact-box">
+              <h4 id="fact-title"></h4>
+              <p id="fact-text"></p>
+            </div>
+
+            <div class="quiz-actions">
+              <button id="next-btn" class="btn btn-primary" style="display: none;">
+                შემდეგი კითხვა →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. ტესტის შედეგი და AI ანალიზი -->
+      <div id="quiz-result" class="card" style="display: none;">
+        <div class="result-hero">
+          <div class="badge-medal" id="result-medal">🏆</div>
+          <h2 style="color: var(--navy); font-size: 1.8rem;" id="result-greeting">ყოჩაღ!</h2>
+          <p style="color: var(--text-muted); margin-top: 0.3rem;" id="result-subtitle"></p>
+        </div>
+
+        <div class="result-stats">
+          <div class="stat-card">
+            <div class="stat-value" id="res-score">0/30</div>
+            <div class="stat-label">ქულა</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="res-percent">0%</div>
+            <div class="stat-label">შედეგი (%)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="res-time">0 წმ</div>
+            <div class="stat-label">დახარჯული დრო</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="res-hints">0</div>
+            <div class="stat-label">მინიშნება</div>
+          </div>
+        </div>
+
+        <div class="ai-panel" id="result-ai-panel"></div>
+
+        <div style="display: flex; gap: 0.85rem; flex-wrap: wrap; justify-content: center;">
+          <button id="retry-btn" class="btn btn-gold">🔄 თავიდან გავლა</button>
+          <button id="go-bank-btn" class="btn btn-primary">📊 შეფასების ბანკში ნახვა</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ტაბი 2: შეფასების ბანკი & AI ===== -->
+    <section id="bank-tab" class="tab-panel">
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h2 style="color: var(--navy); margin-bottom: 1rem;">🤖 AI კლასის საერთო მიმოხილვა</h2>
+        <div class="result-stats" style="margin-top: 0;">
+          <div class="stat-card">
+            <div class="stat-value" id="bank-total-attempts">0</div>
+            <div class="stat-label">სულ ცდა</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="bank-avg-percent">0%</div>
+            <div class="stat-label">საშუალო შედეგი</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="bank-avg-time">0 წმ</div>
+            <div class="stat-label">საშუალო დრო</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" style="font-size: 1.1rem;" id="bank-top-student">—</div>
+            <div class="stat-label">საუკეთესო მოსწავლე</div>
+          </div>
+        </div>
+        <div class="ai-panel" style="margin-bottom: 0;" id="class-ai-summary"></div>
+      </div>
+
+      <div class="card">
+        <div class="bank-toolbar">
+          <div class="search-group">
+            <input type="text" id="bank-search" class="form-control" style="max-width: 240px;" placeholder="🔍 ძებნა სახელით ან კლასით..." />
+            <select id="bank-filter-class" class="form-control" style="max-width: 170px;">
+              <option value="ALL">ყველა კლასი</option>
+            </select>
+            <select id="bank-sort" class="form-control" style="max-width: 185px;">
+              <option value="date_desc">თარიღი (ახალი)</option>
+              <option value="percent_desc">შედეგი (მაღალი)</option>
+              <option value="percent_asc">შედეგი (დაბალი)</option>
+              <option value="time_asc">დრო (სწრაფი)</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <button id="export-csv-btn" class="btn btn-teal">📥 Excel / CSV ექსპორტი</button>
+            <button id="reset-bank-btn" class="btn btn-danger">🗑️ ბანკის გასუფთავება</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>მოსწავლე</th>
+                <th>კლასი</th>
+                <th>თარიღი</th>
+                <th>ქულა</th>
+                <th>პროცენტი</th>
+                <th>დრო / მინიშნება</th>
+                <th>AI ბეიჯი</th>
+                <th>ქმედება</th>
+              </tr>
+            </thead>
+            <tbody id="bank-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ტაბი 3: გალერეა / ბიოგრაფიები ===== -->
+    <section id="gallery-tab" class="tab-panel">
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+          <div>
+            <h2 style="color: var(--navy); margin-bottom: 0.35rem;">🖼️ 30 მეცნიერის ბავშვობის გალერეა და ბიოგრაფიები</h2>
+            <p style="color: var(--text-muted); font-size: 0.94rem;">
+              გაეცანით ქართველი და მსოფლიო მეცნიერების ბავშვობის საინტერესო ეპიზოდებს და გაფილტრეთ დარგის მიხედვით.
+            </p>
+          </div>
+        </div>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <input type="text" id="gallery-search" class="form-control" style="max-width: 280px;" placeholder="🔍 მოძებნე მეცნიერი..." />
+          <select id="gallery-field-filter" class="form-control" style="max-width: 250px;">
+            <option value="ALL">ყველა დარგი (30)</option>
+            <option value="ფიზიკა">ფიზიკა (8)</option>
+            <option value="ქიმია">ქიმია (5)</option>
+            <option value="მათემატიკა">მათემატიკა (7)</option>
+            <option value="ინფორმატიკა">ინფორმატიკა (5)</option>
+            <option value="ასტრონომია და ბიოლოგია/მედიცინა">ასტრონომია / ბიოლოგია (5)</option>
+          </select>
+        </div>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    შექმნილია ქართული საგანმანათლებლო პროექტისთვის • „გამოიცანი მეცნიერი ბავშვობაში“ (30 მეცნიერი) • ყველა მონაცემი ინახება ლოკალურად თქვენს ბრაუზერში
+  </footer>
+
+  <!-- მოდალი AI დეტალური ანგარიშისთვის -->
+  <div class="modal-backdrop" id="ai-modal">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3 style="color: var(--navy);" id="modal-title">AI შეფასება</h3>
+        <button class="btn btn-outline" id="close-modal-btn" style="padding: 0.35rem 0.7rem;">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // ===== 1. უნიკალური ვინტაჟური SVG პორტრეტის გენერატორი =====
+    function buildPortraitSVG({ bg, circle, hair, hairStyle, skin, outfit, symbol, label, glasses = false }) {
+      const hairPaths = {
+        wild: `<path d="M74 134 Q64 90 98 76 Q125 58 158 75 Q194 88 186 134 Q176 100 152 94 Q130 86 105 97 Q82 106 74 134 Z" fill="${hair}"/>
+               <path d="M71 126 Q60 112 73 102 M189 126 Q200 112 187 102" stroke="${hair}" stroke-width="7" stroke-linecap="round"/>`,
+        bun: `<circle cx="130" cy="68" r="24" fill="${hair}"/>
+              <path d="M84 128 Q82 78 130 76 Q178 78 176 128 Q166 96 130 94 Q94 96 84 128 Z" fill="${hair}"/>`,
+        curly: `<path d="M72 135 Q68 84 130 74 Q192 84 188 135 Q194 185 170 205 L90 205 Q66 185 72 135 Z" fill="${hair}"/>`,
+        victorian: `<path d="M84 126 Q82 74 130 74 Q178 74 176 126 Q165 95 130 92 Q95 95 84 126 Z" fill="${hair}"/>
+                    <circle cx="80" cy="138" r="12" fill="${hair}"/>
+                    <circle cx="180" cy="138" r="12" fill="${hair}"/>`,
+        short: `<path d="M84 128 Q82 74 130 74 Q178 74 176 128 Q166 96 130 92 Q94 96 84 128 Z" fill="${hair}"/>`
+      };
+
+      const glassesSvg = glasses
+        ? `<circle cx="111" cy="135" r="11" fill="none" stroke="#1b2a4a" stroke-width="2.2"/>
+           <circle cx="149" cy="135" r="11" fill="none" stroke="#1b2a4a" stroke-width="2.2"/>
+           <line x1="122" y1="135" x2="138" y2="135" stroke="#1b2a4a" stroke-width="2"/>`
+        : '';
+
+      return `
+        <svg viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+          <rect width="260" height="280" fill="${bg}"/>
+          <circle cx="130" cy="128" r="96" fill="${circle}" opacity="0.72"/>
+          <text x="18" y="34" font-size="14" fill="#1b2a4a" font-family="serif" font-weight="bold" opacity="0.82">${label}</text>
+          <text x="200" y="218" font-size="34" text-anchor="middle">${symbol}</text>
+          <path d="M72 260 Q130 200 188 260 L188 280 L72 280 Z" fill="${outfit}"/>
+          <polygon points="113,216 130,246 147,216" fill="#f7f1e3"/>
+          <rect x="117" y="182" width="26" height="34" rx="8" fill="${skin}"/>
+          ${hairPaths[hairStyle] || hairPaths.short}
+          <ellipse cx="130" cy="136" rx="44" ry="50" fill="${skin}" stroke="#9b7c60" stroke-width="1.4"/>
+          ${glassesSvg}
+          <circle cx="111" cy="135" r="4.5" fill="#2d2017"/>
+          <circle cx="149" cy="135" r="4.5" fill="#2d2017"/>
+          <circle cx="112.5" cy="133" r="1.4" fill="#fff"/>
+          <circle cx="150.5" cy="133" r="1.4" fill="#fff"/>
+          <path d="M126 150 Q130 156 134 150" fill="none" stroke="#a68061" stroke-width="2" stroke-linecap="round"/>
+          <path d="M117 167 Q130 174 143 167" fill="none" stroke="#855641" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    // ===== 2. 30 მეცნიერის სრული ბაზა =====
+    const SCIENTISTS = [
+      // --- ფიზიკა (8) ---
+      {
+        id: 'einstein', name: 'ალბერტ აინშტაინი', years: '1879–1955', field: 'ფიზიკა',
+        clue: 'უყვარდა ვიოლინოზე დაკვრა და 5 წლის ასაკში მამის ნაჩუქარმა კომპასმა მოხიბლა.',
+        options: ['ალბერტ აინშტაინი', 'მაქს პლანკი', 'ნილს ბორი', 'ისააკ ნიუტონი'],
+        fact: 'ბავშვობაში აინშტაინმა გვიან დაიწყო საუბარი, თუმცა 5 წლის ასაკში კომპასის მაგნიტურმა ისარმა სამუდამოდ გაუღვიძა ინტერესი უხილავი ფიზიკური ძალების მიმართ.',
+        style: { bg: '#efe4cd', circle: '#e2d1ae', hair: '#5b4331', hairStyle: 'wild', skin: '#efd0b2', outfit: '#4c3e32', symbol: '🎻', label: 'E = mc²' }
+      },
+      {
+        id: 'newton', name: 'ისააკ ნიუტონი', years: '1643–1727', field: 'ფიზიკა',
+        clue: 'უყვარდა მზის საათების კეთება, პრიზმით სინათლის დაშლა და ვაშლის ბაღში ფიქრი.',
+        options: ['გალილეო გალილეი', 'იოჰანეს კეპლერი', 'ისააკ ნიუტონი', 'რობერტ ჰუკი'],
+        fact: 'ბავშვობაში ნიუტონმა ქარის წისქვილის მოქმედი მინიატურული მოდელი და მზის საათი ააგო, რათა ბუნების კანონები უკეთ შეესწავლა.',
+        style: { bg: '#f1e9d8', circle: '#e5d7be', hair: '#6b4a2e', hairStyle: 'curly', skin: '#efd2b6', outfit: '#5c2b29', symbol: '🍎', label: 'F = ma' }
+      },
+      {
+        id: 'tesla', name: 'ნიკოლა ტესლა', years: '1856–1943', field: 'ფიზიკა',
+        clue: 'ბავშვობაში წარმოსახვაში ხედავდა გამომგონებლურ მექანიზმებს და ძალიან უყვარდა ელვა.',
+        options: ['თომას ედისონი', 'ნიკოლა ტესლა', 'მაიკლ ფარადეი', 'გულიელმო მარკონი'],
+        fact: 'ტესლას განსაკუთრებული ფოტოგრაფიული მეხსიერება ჰქონდა — მას შეეძლო მთელი წიგნი ზეპირად დაემახსოვრებინა და გამოგონებები გონებაში შეემოწმებინა.',
+        style: { bg: '#e6e7ec', circle: '#cfd6e3', hair: '#23201e', hairStyle: 'short', skin: '#eed2ba', outfit: '#1f2a44', symbol: '⚡', label: 'AC' }
+      },
+      {
+        id: 'faraday', name: 'მაიკლ ფარადეი', years: '1791–1867', field: 'ფიზიკა',
+        clue: 'ახალგაზრდობაში წიგნის მკინძავი იყო და თავად კითხულობდა ყველა სამეცნიერო წიგნს, რაც ხელში ჩაუვარდებოდა.',
+        options: ['მაიკლ ფარადეი', 'ჯეიმს მაქსველი', 'ალესანდრო ვოლტა', 'ანდრე-მარი ამპერი'],
+        fact: 'ფარადეის ფორმალური უნივერსიტეტის განათლება არ მიუღია — მან ელექტრომაგნიტიზმი დამოუკიდებელი კითხვითა და ექსპერიმენტებით შეისწავლა.',
+        style: { bg: '#ece7dd', circle: '#d9d0be', hair: '#5a4636', hairStyle: 'short', skin: '#efd2b8', outfit: '#3b4252', symbol: '🧲', label: 'EMF' }
+      },
+      {
+        id: 'feynman', name: 'რიჩარდ ფეინმანი', years: '1918–1988', field: 'ფიზიკა',
+        clue: 'ბავშვობაში რადიოებს აკეთებდა, ხუმრობდა და უყვარდა ბონგოს დოლზე დაკვრა.',
+        options: ['რიჩარდ ფეინმანი', 'ენრიკო ფერმი', 'ვერნერ ჰაიზენბერგი', 'პოლ დირაკი'],
+        fact: 'ფეინმანი ბავშვობიდანვე მეზობლების რადიოებს შეკეთებით „მკურნალობდა“ და სკოლაში თვითონ იგონებდა ახალ მათემატიკურ აღნიშვნებს.',
+        style: { bg: '#f2eadc', circle: '#e3d6be', hair: '#3e3026', hairStyle: 'wild', skin: '#f0d3ba', outfit: '#2e5266', symbol: '🥁', label: 'QED' }
+      },
+      {
+        id: 'bohr', name: 'ნილს ბორი', years: '1885–1962', field: 'ფიზიკა',
+        clue: 'დანიელი ფიზიკოსი, რომელმაც ატომის პლანეტარული მოდელი შექმნა და ახალგაზრდობაში ფეხბურთს თამაშობდა.',
+        options: ['ერნესტ რეზერფორდი', 'ნილს ბორი', 'ერვინ შრედინგერი', 'მაქს ბორნი'],
+        fact: 'ნილს ბორი სტუდენტობისას მეკარედ თამაშობდა ფეხბურთს, მოგვიანებით კი ნობელის პრემია მიიღო ატომის სტრუქტურის შესწავლისთვის.',
+        style: { bg: '#e9eef2', circle: '#d1dce6', hair: '#57483d', hairStyle: 'short', skin: '#f2d9c2', outfit: '#2f3d4c', symbol: '⚛️', label: 'hν' }
+      },
+      {
+        id: 'hawking', name: 'სტივენ ჰოკინგი', years: '1942–2018', field: 'ფიზიკა',
+        clue: 'ბავშვობაში საათებსა და რადიოებს შლიდა, რათა გაეგო, როგორ მუშაობდა სამყარო.',
+        options: ['სტივენ ჰოკინგი', 'კარლ საგანი', 'როჯერ პენროუზი', 'რიჩარდ ფეინმანი'],
+        fact: 'სტივენს სკოლაში „აინშტაინს“ ეძახდნენ, თუმცა თავად უფრო მეტად ვარსკვლავებითა და შავი ხვრელებით იყო გატაცებული.',
+        style: { bg: '#e5e9f0', circle: '#cdd5e4', hair: '#4a3d31', hairStyle: 'short', skin: '#f0d5bf', outfit: '#2a3441', symbol: '🌌', label: 'BH', glasses: true }
+      },
+      {
+        id: 'dvali', name: 'გიორგი დვალი', years: '1964–', field: 'ფიზიკა',
+        clue: 'ქართველი თეორიული ფიზიკოსი, რომელიც კვანტურ გრავიტაციასა და შავ ხვრელებს იკვლევს.',
+        options: ['გიორგი დვალი', 'ილია ვეკუა', 'ალექსანდრე ქართველი', 'ნიკო მუსხელიშვილი'],
+        fact: 'გიორგი დვალი თბილისში გაიზარდა და ბავშვობიდანვე დაინტერესდა სამყაროს უღრმესი კანონებით; დღეს იგი მსოფლიო დონის ფიზიკოსია.',
+        style: { bg: '#f0eadf', circle: '#dfd4bf', hair: '#2f2925', hairStyle: 'short', skin: '#eccab0', outfit: '#1b2a4a', symbol: '🕳️', label: 'CERN', glasses: true }
+      },
+      // --- ქიმია (5) ---
+      {
+        id: 'curie', name: 'მარი სკლოდოვსკა-კიური', years: '1867–1934', field: 'ქიმია',
+        clue: 'ბავშვობიდანვე უყვარდა ლაბორატორიული ჭურჭელი და ბრწყინვალე მეხსიერებით გამოირჩეოდა.',
+        options: ['როზალინდ ფრანკლინი', 'მარი სკლოდოვსკა-კიური', 'ადა ლავლეისი', 'ემი ნოტერი'],
+        fact: 'მარი ბავშვობაში საათობით ათვალიერებდა მამის სამეცნიერო ხელსაწყოებს და უკვე 16 წლისამ სკოლა ოქროს მედლით დაამთავრა.',
+        style: { bg: '#eee5d3', circle: '#d9e3dc', hair: '#6b4b32', hairStyle: 'bun', skin: '#f2d9c4', outfit: '#2d4059', symbol: '🧪', label: 'Ra • Po' }
+      },
+      {
+        id: 'mendeleev', name: 'დიმიტრი მენდელეევი', years: '1834–1907', field: 'ქიმია',
+        clue: 'ქიმიური ელემენტების პერიოდული სისტემის ავტორი; ბავშვობაში ბევრს მოგზაურობდა და ბუნებას აკვირდებოდა.',
+        options: ['დიმიტრი მენდელეევი', 'ანტუან ლავუაზიე', 'რობერტ ბოილი', 'ჯონ დალტონი'],
+        fact: 'მენდელეევი ოჯახში ყველაზე უმცროსი შვილი იყო. დედამ იგი ციმბირიდან მოსკოვში და პეტერბურგში ჩაიყვანა, რათა საუკეთესო განათლება მიეღო.',
+        style: { bg: '#f1e8d6', circle: '#e1d3b9', hair: '#5f4938', hairStyle: 'wild', skin: '#edd0b6', outfit: '#43382f', symbol: '⚗️', label: 'H • He' }
+      },
+      {
+        id: 'franklin', name: 'როზალინდ ფრანკლინი', years: '1920–1958', field: 'ქიმია',
+        clue: 'მისმა რენტგენის ფოტოგრაფიამ (Photo 51) მეცნიერებს დნმ-ის ორმაგი სპირალი დაანახვა.',
+        options: ['მარი კიური', 'როზალინდ ფრანკლინი', 'დოროთი ჰოჯკინი', 'ლიზა მაიტნერი'],
+        fact: 'ბავშვობაში როზალინდი საოცრად დაკვირვებული იყო და 15 წლის ასაკში უკვე მტკიცედ ჰქონდა გადაწყვეტილი მეცნიერობა.',
+        style: { bg: '#e9eff0', circle: '#d0e0e2', hair: '#4c382c', hairStyle: 'bun', skin: '#f2d9c4', outfit: '#1e5f64', symbol: '🧬', label: 'DNA' }
+      },
+      {
+        id: 'pauling', name: 'ლაინუს პოლინგი', years: '1901–1994', field: 'ქიმია',
+        clue: 'ერთადერთი ადამიანია, რომელმაც ორი დამოუკიდებელი ნობელის პრემია (ქიმიასა და მშვიდობაში) მიიღო.',
+        options: ['ლაინუს პოლინგი', 'ალფრედ ნობელი', 'გლენ სიბორგი', 'ლიუს გილბერტი'],
+        fact: 'ბავშვობაში პოლინგს საკუთარი მინი-ლაბორატორია ჰქონდა სარდაფში, სადაც მეგობრის ქიმიის ნაკრებით ექსპერიმენტებს ატარებდა.',
+        style: { bg: '#f0ece1', circle: '#dfd8c7', hair: '#69523d', hairStyle: 'short', skin: '#f0d3ba', outfit: '#3b4d3f', symbol: '🔬', label: 'H₂O' }
+      },
+      {
+        id: 'lavoisier', name: 'ანტუან ლავუაზიე', years: '1743–1794', field: 'ქიმია',
+        clue: 'თანამედროვე ქიმიის მამა, რომელმაც ჟანგბადს სახელი დაარქვა და მასის შენახვის კანონი ჩამოაყალიბა.',
+        options: ['ანტუან ლავუაზიე', 'ჯოზეფ პრისტლი', 'ჰენრი კავენდიში', 'მენდელეევი'],
+        fact: 'ლავუაზიე ახალგაზრდობაში იურისპრუდენციას სწავლობდა, მაგრამ თავისუფალ დროს მუდამ ქიმიურ ლაბორატორიაში ატარებდა.',
+        style: { bg: '#f3ebe0', circle: '#e4d4bf', hair: '#756352', hairStyle: 'curly', skin: '#f2d9c4', outfit: '#5a3836', symbol: '🔥', label: 'O₂' }
+      },
+      // --- მათემატიკა (7) ---
+      {
+        id: 'vekua', name: 'ილია ვეკუა', years: '1907–1977', field: 'მათემატიკა',
+        clue: 'დიდი ქართველი მათემატიკოსი, სოფელ შეშელეთიდან, და თსუ-ის რექტორი.',
+        options: ['ნიკო მუსხელიშვილი', 'ილია ვეკუა', 'ივანე ჯავახიშვილი', 'ანდრია რაზმაძე'],
+        fact: 'ილია ვეკუამ ბავშვობიდანვე გამოავლინა საოცარი მათემატიკური ნიჭი და მსოფლიოში აღიარებულ მათემატიკოსად იქცა.',
+        style: { bg: '#f3ede1', circle: '#e6d6bc', hair: '#2c2420', hairStyle: 'short', skin: '#ecc9ab', outfit: '#1b2a4a', symbol: '📚', label: '∫f(z)dz', glasses: true }
+      },
+      {
+        id: 'muskhelishvili', name: 'ნიკო მუსხელიშვილი', years: '1891–1976', field: 'მათემატიკა',
+        clue: 'ქართული მათემატიკური სკოლის ერთ-ერთი ფუძემდებელი და საქართველოს მეცნიერებათა აკადემიის პირველი პრეზიდენტი.',
+        options: ['ილია ვეკუა', 'ნიკო მუსხელიშვილი', 'ექვთიმე თაყაიშვილი', 'ვიქტორ კუპრაძე'],
+        fact: 'ნიკო მუსხელიშვილი ბავშვობიდანვე სიზუსტით, ლოგიკური აზროვნებითა და მკაფიო მეტყველებით გამოირჩეოდა.',
+        style: { bg: '#efe9de', circle: '#dfd4c1', hair: '#38302a', hairStyle: 'short', skin: '#ecc9ab', outfit: '#2b3a4a', symbol: '📐', label: 'Δu = 0', glasses: true }
+      },
+      {
+        id: 'gauss', name: 'კარლ ფრიდრიხ გაუსი', years: '1777–1855', field: 'მათემატიკა',
+        clue: 'სკოლაში წამებში შეკრიბა 1-დან 100-მდე ყველა რიცხვი და მასწავლებელი გააოცა.',
+        options: ['კარლ ფრიდრიხ გაუსი', 'ლეონარდ ეილერი', 'ბლეზ პასკალი', 'პიერ ფერმა'],
+        fact: 'ლეგენდის თანახმად, 3 წლის ასაკში გაუსმა მამის ფინანსურ ჩანაწერებში შეცდომა შენიშნა და გაასწორა.',
+        style: { bg: '#eef0e6', circle: '#d8dec9', hair: '#5f4936', hairStyle: 'short', skin: '#f1d6be', outfit: '#2e4033', symbol: '➕', label: '∑ n' }
+      },
+      {
+        id: 'euler', name: 'ლეონარდ ეილერი', years: '1707–1783', field: 'მათემატიკა',
+        clue: 'შვეიცარიელი მათემატიკოსი, რომელმაც თანამედროვე მათემატიკური სიმბოლოების უმეტესობა (π, e, f(x)) შემოიტანა.',
+        options: ['ლეონარდ ეილერი', 'კარლ გაუსი', 'ჟოზეფ ლაგრანჟი', 'რენე დეკარტი'],
+        fact: 'ეილერს ფენომენალური მეხსიერება ჰქონდა — მას შეეძლო ზეპირად წაეკითხა ვერგილიუსის „ენეიდა“ და გამოეთვალა რთული ინტეგრალები.',
+        style: { bg: '#f2ece1', circle: '#e3d6c1', hair: '#69533f', hairStyle: 'short', skin: '#efd2b8', outfit: '#4a3535', symbol: '∞', label: 'e^(iπ)+1=0' }
+      },
+      {
+        id: 'noether', name: 'ემი ნოტერი', years: '1882–1935', field: 'მათემატიკა',
+        clue: 'აინშტაინმა მას „მათემატიკის ისტორიაში ყველაზე მნიშვნელოვანი ქალი“ უწოდა.',
+        options: ['ემი ნოტერი', 'სოფი ჟერმენი', 'ადა ლავლეისი', 'მარიამ მირზახანი'],
+        fact: 'ემი ნოტერი ბავშვობაში ენებითა და მუსიკით იყო გატაცებული, თუმცა უნივერსიტეტში მათემატიკის სიღრმეებმა მთლიანად გაიტაცა.',
+        style: { bg: '#eee8f0', circle: '#dcd1e2', hair: '#5a4332', hairStyle: 'bun', skin: '#f2d9c4', outfit: '#4a3b5c', symbol: '🔷', label: 'Sym' }
+      },
+      {
+        id: 'pythagoras', name: 'პითაგორა', years: 'ძვ.წ. ~570–495', field: 'მათემატიკა',
+        clue: 'ძველი ბერძენი მათემატიკოსი და ფილოსოფოსი, რომელიც მუსიკასა და რიცხვებს შორის კავშირს ეძებდა.',
+        options: ['პითაგორა', 'ევკლიდე', 'არქიმედე', 'თალესი'],
+        fact: 'პითაგორას სჯეროდა, რომ სამყარო რიცხვებისა და ჰარმონიის ენითაა აგებული და სიმების სიგრძესა და ბგერას შორის მათემატიკური კავშირი აღმოაჩინა.',
+        style: { bg: '#f5efe2', circle: '#e8d9be', hair: '#594636', hairStyle: 'curly', skin: '#eac8a8', outfit: '#7d6b57', symbol: '📐', label: 'a²+b²=c²' }
+      },
+      {
+        id: 'ramanujan', name: 'შრინივასა რამანუჯანი', years: '1887–1920', field: 'მათემატიკა',
+        clue: 'ინდოელი გენიოსი, რომელმაც ათასობით რთული ფორმულა დამოუკიდებლად, წიგნების გარეშე აღმოაჩინა.',
+        options: ['შრინივასა რამანუჯანი', 'საბრაჰმანიან ჩანდრასეკარი', 'პოლ ერდიოში', 'არქიმედე'],
+        fact: 'ბავშვობაში რამანუჯანს ფურცლები არ ჰყოფნიდა, ამიტომ უამრავ მათემატიკურ ფორმულას ფიქლის დაფაზე წერდა და შემდეგ რვეულში მხოლოდ შედეგს იწერდა.',
+        style: { bg: '#f0e7da', circle: '#e2cfb5', hair: '#231e1c', hairStyle: 'short', skin: '#c89b77', outfit: '#334252', symbol: '🔢', label: 'π ≈' }
+      },
+      // --- ინფორმატიკა (5) ---
+      {
+        id: 'lovelace', name: 'ადა ლავლეისი', years: '1815–1852', field: 'ინფორმატიკა',
+        clue: '12 წლის ასაკში მფრინავი მექანიზმის პროექტი დახაზა; მას მსოფლიოში პირველ პროგრამისტად მიიჩნევენ.',
+        options: ['ადა ლავლეისი', 'გრეის ჰოპერი', 'მარიამ მირზახანი', 'კეტრინ ჯონსონი'],
+        fact: 'ადა ლავლეისმა ჩარლზ ბებიჯის ანალიტიკური მანქანისთვის დაწერა პირველი ალგორითმი, რითაც თანამედროვე პროგრამირებას ჩაუყარა საფუძველი.',
+        style: { bg: '#efe6da', circle: '#e5d4c0', hair: '#3a2920', hairStyle: 'victorian', skin: '#f5dcc7', outfit: '#1e4d4d', symbol: '⚙️', label: '01001' }
+      },
+      {
+        id: 'turing', name: 'ალან ტიურინგი', years: '1912–1954', field: 'ინფორმატიკა',
+        clue: 'უყვარდა რთული თავსატეხები, კოდების გაშიფვრა და მათემატიკური ამოცანები.',
+        options: ['ჯონ ფონ ნოიმანი', 'ალან ტიურინგი', 'კლოდ შენონი', 'ტიმ ბერნერს-ლი'],
+        fact: 'ბავშვობაში ალანი 90 კილომეტრს ველოსიპედით გადიოდა, რათა სკოლაში პირველ დღეს არ დაეგვიანა. იგი ხელოვნური ინტელექტის მამად ითვლება.',
+        style: { bg: '#e8efe9', circle: '#d0e0d4', hair: '#4f3d2f', hairStyle: 'short', skin: '#f2d9c4', outfit: '#2c3e50', symbol: '🔐', label: 'ENIGMA' }
+      },
+      {
+        id: 'hopper', name: 'გრეის ჰოპერი', years: '1906–1992', field: 'ინფორმატიკა',
+        clue: 'ბავშვობაში 7 მაღვიძარა საათი დაშალა, რათა გაეგო როგორ მუშაობდნენ ისინი.',
+        options: ['გრეის ჰოპერი', 'ადა ლავლეისი', 'მარგარეტ ჰამილტონი', 'კეტრინ ჯონსონი'],
+        fact: 'გრეის ჰოპერმა შექმნა პირველი კომპილატორი და პოპულარიზაცია გაუწია ტერმინს „ბაგი“ (Bug), როდესაც კომპიუტერში ნამდვილი ჩრჩილი იპოვეს.',
+        style: { bg: '#e9eef4', circle: '#ced9e8', hair: '#4a3a2f', hairStyle: 'bun', skin: '#f2d9c4', outfit: '#1b2a4a', symbol: '💻', label: 'COBOL' }
+      },
+      {
+        id: 'berners-lee', name: 'ტიმ ბერნერს-ლი', years: '1955–', field: 'ინფორმატიკა',
+        clue: 'მსოფლიო ქსელის (World Wide Web) შემქმნელი, რომელმაც HTML და HTTP გამოიგონა.',
+        options: ['ტიმ ბერნერს-ლი', 'ბილ გეიტსი', 'სტივ ჯობსი', 'ლინუს ტორვალდსი'],
+        fact: 'ბავშვობაში ტიმი ელექტრონიკით იყო გატაცებული და მშობლებისგან (რომლებიც ასევე მათემატიკოსები იყვნენ) ინსპირაციით მუყაოსგან „კომპიუტერს“ აწყობდა.',
+        style: { bg: '#e8eff5', circle: '#cfddea', hair: '#5a4a3c', hairStyle: 'short', skin: '#f2d9c4', outfit: '#2b4c6f', symbol: '🌐', label: 'WWW' }
+      },
+      {
+        id: 'shannon', name: 'კლოდ შენონი', years: '1916–2001', field: 'ინფორმატიკა',
+        clue: 'ინფორმაციის თეორიის მამა; უყვარდა ჟონგლიორობა და მექანიკური თაგვის აგება.',
+        options: ['კლოდ შენონი', 'ალან ტიურინგი', 'ნორბერტ ვინერი', 'ჯონ მაკკარტი'],
+        fact: 'შენონმა ბავშვობაში ეკლესიის ღობესა და სახლს შორის ტელეგრაფი გაიყვანა, რათა მეგობართან შეტყობინებები გაეგზავნა.',
+        style: { bg: '#edf0ea', circle: '#d7e0cf', hair: '#4a3d33', hairStyle: 'short', skin: '#f0d5bf', outfit: '#2e4c44', symbol: '📡', label: 'BIT' }
+      },
+      // --- ასტრონომია და ბიოლოგია/მედიცინა (5) ---
+      {
+        id: 'galileo', name: 'გალილეო გალილეი', years: '1564–1642', field: 'ასტრონომია და ბიოლოგია/მედიცინა',
+        clue: 'უყვარდა ვარსკვლავებზე დაკვირვება და საკუთარი ტელესკოპით იუპიტერის თანამგზავრები აღმოაჩინა.',
+        options: ['ნიკოლოზ კოპერნიკი', 'გალილეო გალილეი', 'ედვინ ჰაბლი', 'იოჰანეს კეპლერი'],
+        fact: 'გალილეო ბავშვობაში მუსიკითა და ხატვით იყო გატაცებული. მოგვიანებით კი თავისი ხელით გაუმჯობესებული ტელესკოპით ცის საიდუმლოებებს ახადა ფარდა.',
+        style: { bg: '#e6eaf2', circle: '#c9d2e6', hair: '#6b442a', hairStyle: 'short', skin: '#ecc9ab', outfit: '#3b2c26', symbol: '🔭', label: 'JUPITER' }
+      },
+      {
+        id: 'kepler', name: 'იოჰანეს კეპლერი', years: '1571–1630', field: 'ასტრონომია და ბიოლოგია/მედიცინა',
+        clue: '6 წლის ასაკში დედამ კომეტა დაანახვა, რამაც პლანეტების მოძრაობის კანონებისკენ უბიძგა.',
+        options: ['იოჰანეს კეპლერი', 'ტიხო ბრაჰე', 'გალილეო გალილეი', 'ისააკ ნიუტონი'],
+        fact: 'კეპლერს ბავშვობაში სუსტი მხედველობა ჰქონდა, თუმცა მათემატიკური გენიის წყალობით პლანეტების ელიფსური ორბიტები ზუსტად გამოთვალა.',
+        style: { bg: '#ecebf2', circle: '#d3d1e6', hair: '#573d2c', hairStyle: 'curly', skin: '#efd2b8', outfit: '#3c324a', symbol: '🪐', label: 'T² ∝ R³' }
+      },
+      {
+        id: 'darwin', name: 'ჩარლზ დარვინი', years: '1809–1882', field: 'ასტრონომია და ბიოლოგია/მედიცინა',
+        clue: 'ბავშვობაში ხოჭოებს, ნიჟარებსა და ქვებს აგროვებდა; ევოლუციის თეორიის ავტორი.',
+        options: ['ჩარლზ დარვინი', 'გრეგორ მენდელი', 'კარლ ლინე', 'ლუი პასტერი'],
+        fact: 'დარვინს სკოლა ნაკლებად იზიდავდა, სამაგიეროდ საათობით შეეძლო ბუნებაში სეირნობა და მწერებისა თუ ფრინველების შესწავლა.',
+        style: { bg: '#e9f0e6', circle: '#d1e0cb', hair: '#5e4736', hairStyle: 'wild', skin: '#f0d3ba', outfit: '#3d4f38', symbol: '🐢', label: 'EVO' }
+      },
+      {
+        id: 'pasteur', name: 'ლუი პასტერი', years: '1822–1895', field: 'ასტრონომია და ბიოლოგია/მედიცინა',
+        clue: 'ვაქცინაციისა და პასტერიზაციის პიონერი; ბავშვობაში ნიჭიერი მხატვარი იყო.',
+        options: ['ლუი პასტერი', 'რობერტ კოხი', 'ალექსანდერ ფლემინგი', 'ედვარდ ჯენერი'],
+        fact: '15 წლის ასაკში ლუი პასტერი შესანიშნავ პორტრეტებს ხატავდა, თუმცა მოგვიანებით მიკრობიოლოგია აირჩია და მილიონობით სიცოცხლე გადაარჩინა.',
+        style: { bg: '#eaf0ef', circle: '#d1e0de', hair: '#4c3e32', hairStyle: 'short', skin: '#efd2b8', outfit: '#2a4545', symbol: '💉', label: 'VAC' }
+      },
+      {
+        id: 'beritashvili', name: 'ივანე ბერიტაშვილი', years: '1885–1974', field: 'ასტრონომია და ბიოლოგია/მედიცინა',
+        clue: 'დიდი ქართველი ფიზიოლოგი, თავის ტვინისა და მეხსიერების მკვლევარი.',
+        options: ['ივანე ბერიტაშვილი', 'ივანე თარხნიშვილი', 'ილია ვეკუა', 'ნიკო კეცხოველი'],
+        fact: 'ივანე ბერიტაშვილი კახეთში, სოფელ ვეჯინში დაიბადა. ბავშვობიდანვე აინტერესებდა ბუნება და ადამიანის ორგანიზმის საიდუმლოებები.',
+        style: { bg: '#f2eee4', circle: '#e3dbc8', hair: '#382e28', hairStyle: 'short', skin: '#ecc9ab', outfit: '#2c3e35', symbol: '🧠', label: 'NEURO', glasses: true }
+      }
+    ].map(s => ({ ...s, svg: buildPortraitSVG(s.style) }));
+
+    // ===== 3. localStorage და ნიმუშები =====
+    const STORAGE_KEY = 'guess_scientist_bank_v2';
+
+    const SAMPLE_RECORDS = [
+      {
+        id: 'sample-1',
+        name: 'გიორგი მაისურაძე',
+        studentClass: 'VIII კლასი',
+        date: '2026-12-18 14:20',
+        score: 28,
+        total: 30,
+        percent: 93,
+        timeSec: 185,
+        hintsUsed: 1,
+        strongFields: ['ფიზიკა', 'მათემატიკა', 'ინფორმატიკა'],
+        missedScientists: ['ლაინუს პოლინგი', 'იოჰანეს კეპლერი'],
+        badge: 'მეცნიერების გენიოსი',
+        aiFeedback: 'ბრწყინვალე შედეგი! 30-კითხვიან მარათონში შესანიშნავი ცოდნა და გამძლეობა აჩვენე.'
+      },
+      {
+        id: 'sample-2',
+        name: 'მარიამ კაპანაძე',
+        studentClass: 'VII კლასი',
+        date: '2026-12-19 10:15',
+        score: 8.5,
+        total: 10,
+        percent: 85,
+        timeSec: 68,
+        hintsUsed: 2,
+        strongFields: ['ქიმია', 'ფიზიკა'],
+        missedScientists: ['კლოდ შენონი'],
+        badge: 'მეცნიერების მკვლევარი',
+        aiFeedback: 'ძალიან კარგი შედეგია! კარგად ამჩნევ ვიზუალურ მინიშნებებს.'
+      }
+    ];
+
+    function loadBank() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(SAMPLE_RECORDS));
+          return [...SAMPLE_RECORDS];
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return [...SAMPLE_RECORDS];
+      }
+    }
+
+    function saveBank(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ===== 4. ჩაშენებული AI შემფასებელი =====
+    function evaluateWithAI({ name, score, total, timeSec, hintsUsed, results }) {
+      const percent = Math.max(0, Math.round((score / total) * 100));
+      const fieldStats = {};
+      const missedScientists = [];
+
+      results.forEach(r => {
+        if (!fieldStats[r.field]) fieldStats[r.field] = { ok: 0, all: 0 };
+        fieldStats[r.field].all += 1;
+        if (r.isCorrect) fieldStats[r.field].ok += 1;
+        else missedScientists.push(r.scientistName);
+      });
+
+      const strongFields = Object.keys(fieldStats).filter(f => fieldStats[f].ok / fieldStats[f].all >= 0.75);
+      const weakFields = Object.keys(fieldStats).filter(f => fieldStats[f].ok / fieldStats[f].all < 0.75);
+
+      let badge = 'ცნობისმოყვარე ნორჩი მეცნიერი';
+      let medal = '🔭';
+      let summary = '';
+
+      if (percent >= 92) {
+        badge = 'მომავალი აინშტაინი';
+        medal = '🏆';
+        summary = `${name}, ეს არის ფანტასტიკური შედეგი (${percent}%)! შენ გამოავლინე ზოგადი განათლებისა და მეცნიერების ისტორიის უმაღლესი დონე.`;
+      } else if (percent >= 75) {
+        badge = 'მეცნიერების მკვლევარი';
+        medal = '🥇';
+        summary = `ყოჩაღ, ${name}! შენი შედეგი (${percent}%) ძალიან მაღალია. შესანიშნავად ამჩნევ ვიზუალურ მინიშნებებს.`;
+      } else if (percent >= 50) {
+        badge = 'ცოდნის მაძიებელი';
+        medal = '🥈';
+        summary = `კარგი მცდელობაა, ${name}! მეცნიერების დიდ ნაწილს უკვე იცნობ. გადახედე გალერეაში გამოტოვებულ ბიოგრაფიებს და შედეგი კიდევ უფრო გაიზრდება.`;
+      } else {
+        badge = 'დამწყები აღმომჩენი';
+        medal = '🌱';
+        summary = `არაუშავს, ${name}! ყოველი დიდი მეცნიერი სწავლით იწყებდა. გაეცანი 30 მეცნიერის გალერეას და სცადე ხელახლა!`;
+      }
+
+      const avgPerQ = Math.round(timeSec / total);
+      const speedNote = avgPerQ <= 8
+        ? `ძალიან სწრაფი რეაქცია (${avgPerQ} წმ/კითხვა).`
+        : avgPerQ <= 18
+        ? `დაბალანსებული და გააზრებული ტემპი (${avgPerQ} წმ/კითხვა).`
+        : `ყურადღებით დაკვირვების ტემპი (${avgPerQ} წმ/კითხვა).`;
+
+      const hintNote = hintsUsed === 0
+        ? 'დამოუკიდებელი მუშაობა: არცერთი მინიშნება არ გამოგიყენებია! 🌟'
+        : `მინიშნება გამოიყენე ${hintsUsed}-ჯერ (ქულის მცირე კორექციით).`;
+
+      const recommendation = missedScientists.length
+        ? `გირჩევ განსაკუთრებით გაეცნო: ${missedScientists.slice(0, 6).join(', ')}${missedScientists.length > 6 ? ' და სხვა.' : '.'}`
+        : 'იდეალური შედეგი! სცადე 30-კითხვიანი მარათონი მინიშნებების გარეშე!';
+
+      return {
+        percent,
+        badge,
+        medal,
+        summary,
+        speedNote,
+        hintNote,
+        strongFields,
+        weakFields,
+        missedScientists,
+        recommendation
+      };
+    }
+
+    // ===== 5. აპლიკაციის მდგომარეობა და ნავიგაცია =====
+    const state = {
+      studentName: '',
+      studentClass: '',
+      pool: [],
+      currentIndex: 0,
+      score: 0,
+      hintsUsed: 0,
+      hintUsedThisQ: false,
+      answers: [],
+      startTime: 0,
+      timerInterval: null,
+      answered: false
+    };
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
+      if (tabId === 'bank-tab') renderBank();
+      if (tabId === 'gallery-tab') renderGallery();
+    }
+
+    // ===== 6. ტესტის ლოგიკა =====
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    document.getElementById('start-quiz-btn').addEventListener('click', () => {
+      const nameInput = document.getElementById('student-name');
+      const classInput = document.getElementById('student-class');
+      const lengthVal = Number(document.getElementById('quiz-length').value);
+      const fieldVal = document.getElementById('quiz-field').value;
+      const err = document.getElementById('name-error');
+
+      if (!nameInput.value.trim()) {
+        err.style.display = 'block';
+        nameInput.focus();
+        return;
+      }
+      err.style.display = 'none';
+
+      let filtered = fieldVal === 'ALL'
+        ? [...SCIENTISTS]
+        : SCIENTISTS.filter(s => s.field === fieldVal);
+
+      filtered = shuffle(filtered).slice(0, Math.min(lengthVal, filtered.length));
+
+      state.studentName = nameInput.value.trim();
+      state.studentClass = classInput.value;
+      state.pool = filtered;
+      state.currentIndex = 0;
+      state.score = 0;
+      state.hintsUsed = 0;
+      state.answers = [];
+      state.startTime = Date.now();
+
+      document.getElementById('quiz-intro').style.display = 'none';
+      document.getElementById('quiz-result').style.display = 'none';
+      document.getElementById('quiz-active').style.display = 'block';
+      document.getElementById('active-student-badge').textContent = `👤 ${state.studentName} (${state.studentClass})`;
+
+      clearInterval(state.timerInterval);
+      state.timerInterval = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - state.startTime) / 1000);
+        document.getElementById('timer-badge').textContent = `⏱️ ${formatTime(elapsed)}`;
+      }, 500);
+
+      renderQuestion();
+    });
+
+    function renderQuestion() {
+      const q = state.pool[state.currentIndex];
+      state.answered = false;
+      state.hintUsedThisQ = false;
+
+      document.getElementById('question-counter').textContent = `კითხვა ${state.currentIndex + 1} / ${state.pool.length}`;
+      document.getElementById('score-badge').textContent = `⭐ ქულა: ${Number(state.score.toFixed(2))}`;
+      document.getElementById('hint-count-badge').textContent = `💡 მინიშნება: ${state.hintsUsed}`;
+      document.getElementById('progress-bar').style.width = `${(state.currentIndex / state.pool.length) * 100}%`;
+      document.getElementById('portrait-container').innerHTML = q.svg;
+
+      const clueEl = document.getElementById('portrait-clue');
+      const clueBtn = document.getElementById('show-clue-btn');
+      clueEl.style.display = 'none';
+      clueEl.textContent = `მინიშნება: ${q.clue}`;
+      clueBtn.style.display = 'inline-flex';
+      clueBtn.disabled = false;
+
+      document.getElementById('question-field').textContent = `დარგი: ${q.field}`;
+
+      const factBox = document.getElementById('fact-box');
+      factBox.style.display = 'none';
+      factBox.className = 'fact-box';
+      document.getElementById('next-btn').style.display = 'none';
+
+      const letters = ['ა', 'ბ', 'გ', 'დ'];
+      const optionsEl = document.getElementById('options-container');
+      optionsEl.innerHTML = '';
+
+      shuffle(q.options).forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
+        btn.addEventListener('click', () => handleAnswer(opt, btn));
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    document.getElementById('show-clue-btn').addEventListener('click', () => {
+      if (state.hintUsedThisQ || state.answered) return;
+      state.hintUsedThisQ = true;
+      state.hintsUsed += 1;
+      document.getElementById('portrait-clue').style.display = 'block';
+      document.getElementById('show-clue-btn').disabled = true;
+      document.getElementById('show-clue-btn').style.display = 'none';
+      document.getElementById('hint-count-badge').textContent = `💡 მინიშნება: ${state.hintsUsed}`;
+    });
+
+    function handleAnswer(selected, clickedBtn) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const q = state.pool[state.currentIndex];
+      const isCorrect = selected === q.name;
+      if (isCorrect) {
+        state.score += state.hintUsedThisQ ? 0.75 : 1;
+      }
+
+      state.answers.push({
+        scientistName: q.name,
+        field: q.field,
+        isCorrect
+      });
+
+      document.getElementById('show-clue-btn').disabled = true;
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.disabled = true;
+        const text = btn.querySelector('span:last-child').textContent;
+        if (text === q.name) btn.classList.add('correct');
+        else if (btn === clickedBtn && !isCorrect) btn.classList.add('wrong');
+      });
+
+      document.getElementById('score-badge').textContent = `⭐ ქულა: ${Number(state.score.toFixed(2))}`;
+      document.getElementById('progress-bar').style.width = `${((state.currentIndex + 1) / state.pool.length) * 100}%`;
+
+      const factBox = document.getElementById('fact-box');
+      factBox.classList.add(isCorrect ? 'correct-box' : 'wrong-box');
+      document.getElementById('fact-title').textContent = isCorrect
+        ? `✅ სწორია! ეს არის ${q.name} (${q.years})`
+        : `❌ არასწორია. სწორი პასუხია: ${q.name} (${q.years})`;
+      document.getElementById('fact-text').textContent = q.fact;
+      factBox.style.display = 'block';
+
+      const nextBtn = document.getElementById('next-btn');
+      nextBtn.textContent = state.currentIndex === state.pool.length - 1 ? 'შედეგების და AI შეფასების ნახვა →' : 'შემდეგი კითხვა →';
+      nextBtn.style.display = 'inline-flex';
+    }
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      if (state.currentIndex < state.pool.length - 1) {
+        state.currentIndex += 1;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+
+    function finishQuiz() {
+      clearInterval(state.timerInterval);
+      const timeSec = Math.max(1, Math.floor((Date.now() - state.startTime) / 1000));
+      const finalScore = Number(state.score.toFixed(2));
+      const ai = evaluateWithAI({
+        name: state.studentName,
+        score: finalScore,
+        total: state.pool.length,
+        timeSec,
+        hintsUsed: state.hintsUsed,
+        results: state.answers
+      });
+
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      const record = {
+        id: 'rec-' + Date.now(),
+        name: state.studentName,
+        studentClass: state.studentClass,
+        date: dateStr,
+        score: finalScore,
+        total: state.pool.length,
+        percent: ai.percent,
+        timeSec,
+        hintsUsed: state.hintsUsed,
+        strongFields: ai.strongFields,
+        missedScientists: ai.missedScientists,
+        badge: ai.badge,
+        aiFeedback: ai.summary
+      };
+
+      const bank = loadBank();
+      bank.unshift(record);
+      saveBank(bank);
+
+      document.getElementById('quiz-active').style.display = 'none';
+      document.getElementById('quiz-result').style.display = 'block';
+
+      document.getElementById('result-medal').textContent = ai.medal;
+      document.getElementById('result-greeting').textContent = `ყოჩაღ, ${state.studentName}!`;
+      document.getElementById('result-subtitle').textContent = `${state.studentClass} • შედეგი ავტომატურად შეინახა შეფასების ბანკში.`;
+      document.getElementById('res-score').textContent = `${finalScore}/${state.pool.length}`;
+      document.getElementById('res-percent').textContent = `${ai.percent}%`;
+      document.getElementById('res-time').textContent = `${timeSec} წმ`;
+      document.getElementById('res-hints').textContent = `${state.hintsUsed}`;
+
+      document.getElementById('result-ai-panel').innerHTML = `
+        <div class="ai-header">
+          <div class="ai-icon">🤖</div>
+          <div>
+            <h3 style="color: var(--navy); font-size: 1.08rem;">AI შემფასებლის პერსონალური ანალიზი</h3>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">ავტომატური პედაგოგიური უკუკავშირი</div>
+          </div>
+        </div>
+        <div class="ai-title-tag">🏅 მინიჭებული ბეიჯი: ${ai.badge}</div>
+        <p style="font-size: 0.95rem; margin-bottom: 0.5rem;">${ai.summary}</p>
+        <p style="font-size: 0.88rem; color: var(--teal); font-weight: 600;">⏱️ ${ai.speedNote} • 💡 ${ai.hintNote}</p>
+        <div class="ai-grid">
+          <div class="ai-subbox">
+            <h5>💪 ძლიერი დარგები</h5>
+            <p>${ai.strongFields.length ? ai.strongFields.join(', ') : 'ჯერ კიდევ ყალიბდება — სცადე ხელახლა!'}</p>
+          </div>
+          <div class="ai-subbox">
+            <h5>📌 AI რეკომენდაცია</h5>
+            <p>${ai.recommendation}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById('retry-btn').addEventListener('click', () => {
+      document.getElementById('quiz-result').style.display = 'none';
+      document.getElementById('quiz-intro').style.display = 'block';
+    });
+
+    document.getElementById('go-bank-btn').addEventListener('click', () => switchTab('bank-tab'));
+
+    // ===== 7. შეფასების ბანკი =====
+    function renderBank() {
+      const bank = loadBank();
+      const search = document.getElementById('bank-search').value.trim().toLowerCase();
+      const classFilterSelect = document.getElementById('bank-filter-class');
+      const sortMode = document.getElementById('bank-sort').value;
+      const selectedClass = classFilterSelect.value;
+
+      const classes = [...new Set(bank.map(r => r.studentClass))];
+      classFilterSelect.innerHTML = `<option value="ALL">ყველა კლასი</option>` +
+        classes.map(c => `<option value="${c}" ${c === selectedClass ? 'selected' : ''}>${c}</option>`).join('');
+
+      let filtered = bank.filter(r => {
+        const matchesClass = selectedClass === 'ALL' || r.studentClass === selectedClass;
+        const matchesSearch = !search ||
+          r.name.toLowerCase().includes(search) ||
+          r.studentClass.toLowerCase().includes(search) ||
+          (r.badge || '').toLowerCase().includes(search);
+        return matchesClass && matchesSearch;
+      });
+
+      if (sortMode === 'percent_desc') filtered.sort((a, b) => b.percent - a.percent);
+      else if (sortMode === 'percent_asc') filtered.sort((a, b) => a.percent - b.percent);
+      else if (sortMode === 'time_asc') filtered.sort((a, b) => a.timeSec - b.timeSec);
+
+      document.getElementById('bank-total-attempts').textContent = bank.length;
+      if (bank.length > 0) {
+        const avgPct = Math.round(bank.reduce((s, r) => s + r.percent, 0) / bank.length);
+        const avgSec = Math.round(bank.reduce((s, r) => s + r.timeSec, 0) / bank.length);
+        const top = [...bank].sort((a, b) => b.percent - a.percent || a.timeSec - b.timeSec)[0];
+        document.getElementById('bank-avg-percent').textContent = `${avgPct}%`;
+        document.getElementById('bank-avg-time').textContent = `${avgSec} წმ`;
+        document.getElementById('bank-top-student').textContent = top.name;
+
+        const missCounts = {};
+        bank.forEach(r => (r.missedScientists || []).forEach(m => missCounts[m] = (missCounts[m] || 0) + 1));
+        const hardest = Object.entries(missCounts).sort((a, b) => b[1] - a[1])[0];
+
+        document.getElementById('class-ai-summary').innerHTML = `
+          <p style="font-size: 0.92rem;">
+            <strong>🤖 AI შეჯამება:</strong> ბანკში დაფიქსირებულია <strong>${bank.length}</strong> შედეგი, საშუალო აკადემიური მაჩვენებლით <strong>${avgPct}%</strong>.
+            ${hardest ? `მოსწავლეებს ყველაზე მეტად გაუჭირდათ <strong>${hardest[0]}</strong>-ის ამოცნობა (${hardest[1]} შეცდომა).` : 'ყველა მეცნიერი წარმატებითაა ამოცნობილი!'}
+          </p>
+        `;
+      } else {
+        document.getElementById('bank-avg-percent').textContent = '0%';
+        document.getElementById('bank-avg-time').textContent = '0 წმ';
+        document.getElementById('bank-top-student').textContent = '—';
+        document.getElementById('class-ai-summary').innerHTML = `<p style="font-size: 0.9rem;">შეფასების ბანკი ცარიელია.</p>`;
+      }
+
+      const tbody = document.getElementById('bank-tbody');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color: var(--text-muted); padding: 2rem;">შედეგები არ მოიძებნა</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const cls = r.percent >= 75 ? 'score-high' : r.percent >= 50 ? 'score-mid' : 'score-low';
+        return `
+          <tr>
+            <td><strong>${r.name}</strong></td>
+            <td>${r.studentClass}</td>
+            <td>${r.date}</td>
+            <td>${r.score}/${r.total}</td>
+            <td><span class="score-pill ${cls}">${r.percent}%</span></td>
+            <td>${r.timeSec} წმ / 💡${r.hintsUsed || 0}</td>
+            <td><span style="font-size:0.82rem; font-weight:600; color: var(--teal);">${r.badge}</span></td>
+            <td style="white-space: nowrap;">
+              <button class="btn btn-outline" style="padding: 0.25rem 0.55rem; font-size:0.78rem;" onclick="openModal('${r.id}')">🤖 AI</button>
+              <button class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size:0.78rem;" onclick="deleteRecord('${r.id}')">🗑️</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.deleteRecord = function(id) {
+      const bank = loadBank().filter(r => r.id !== id);
+      saveBank(bank);
+      renderBank();
+    };
+
+    document.getElementById('bank-search').addEventListener('input', renderBank);
+    document.getElementById('bank-filter-class').addEventListener('change', renderBank);
+    document.getElementById('bank-sort').addEventListener('change', renderBank);
+
+    document.getElementById('export-csv-btn').addEventListener('click', () => {
+      const bank = loadBank();
+      const headers = ['მოსწავლე', 'კლასი', 'თარიღი', 'ქულა', 'სულ', 'პროცენტი(%)', 'დრო(წმ)', 'მინიშნება', 'AI ბეიჯი', 'AI უკუკავშირი'];
+      const rows = bank.map(r => [
+        r.name, r.studentClass, r.date, r.score, r.total, r.percent, r.timeSec, r.hintsUsed || 0, r.badge, (r.aiFeedback || '').replace(/,/g, ';')
+      ]);
+      const csvContent = '\uFEFF' + [headers, ...rows].map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'შეფასების_ბანკი_30_მეცნიერი.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('reset-bank-btn').addEventListener('click', () => {
+      if (confirm('ნამდვილად გსურთ შეფასების ბანკის გასუფთავება?')) {
+        saveBank([]);
+        renderBank();
+      }
+    });
+
+    window.openModal = function(id) {
+      const record = loadBank().find(r => r.id === id);
+      if (!record) return;
+      document.getElementById('modal-title').textContent = `🤖 AI შეფასება — ${record.name}`;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="ai-title-tag">🏅 ${record.badge}</div>
+        <p style="margin-bottom: 0.75rem;"><strong>კლასი:</strong> ${record.studentClass} • <strong>ქულა:</strong> ${record.score}/${record.total} (${record.percent}%) • <strong>დრო:</strong> ${record.timeSec} წმ • <strong>მინიშნება:</strong> ${record.hintsUsed || 0}</p>
+        <p style="margin-bottom: 0.75rem; background: var(--bg-cream); padding: 0.85rem; border-radius: 10px;">${record.aiFeedback}</p>
+        <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><strong>💪 ძლიერი დარგები:</strong> ${record.strongFields?.length ? record.strongFields.join(', ') : 'არ არის დაფიქსირებული'}</p>
+        <p style="font-size: 0.9rem;"><strong>📚 გასამეორებელი მეცნიერები:</strong> ${record.missedScientists?.length ? record.missedScientists.join(', ') : 'ყველა სწორად გამოიცნო!'}</p>
+      `;
+      document.getElementById('ai-modal').classList.add('open');
+    };
+
+    document.getElementById('close-modal-btn').addEventListener('click', () => {
+      document.getElementById('ai-modal').classList.remove('open');
+    });
+
+    // ===== 8. ბიოგრაფიული გალერეა (30 მეცნიერი + ფილტრი) =====
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      const search = document.getElementById('gallery-search').value.trim().toLowerCase();
+      const field = document.getElementById('gallery-field-filter').value;
+
+      const filtered = SCIENTISTS.filter(s => {
+        const matchField = field === 'ALL' || s.field === field;
+        const matchSearch = !search || s.name.toLowerCase().includes(search) || s.fact.toLowerCase().includes(search);
+        return matchField && matchSearch;
+      });
+
+      grid.innerHTML = filtered.map(s => `
+        <article class="bio-card">
+          <div class="bio-portrait">${s.svg}</div>
+          <div class="bio-body">
+            <span class="field-tag" style="width: fit-content;">${s.field}</span>
+            <h3>${s.name}</h3>
+            <div class="bio-years">${s.years}</div>
+            <p>${s.fact}</p>
+          </div>
+        </article>
+      `).join('') || `<p style="color: var(--text-muted);">მეცნიერი არ მოიძებნა.</p>`;
+    }
+
+    document.getElementById('gallery-search').addEventListener('input', renderGallery);
+    document.getElementById('gallery-field-filter').addEventListener('change', renderGallery);
+
+    loadBank();
+  </script>
+</body>
+</html>
